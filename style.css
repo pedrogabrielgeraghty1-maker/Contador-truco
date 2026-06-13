@@ -1,0 +1,305 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+}
+
+body {
+    background-color: #1a0f08;
+    font-family: 'Roboto', sans-serif;
+    color: #e2c08d;
+}
+
+/* INTERFAZ GENERAL MESA OSCURA */
+.mesa-madera {
+    min-height: 100vh;
+    background: 
+        linear-gradient(rgba(20, 10, 0, 0.75), rgba(20, 10, 0, 0.75)),
+        repeating-linear-gradient(90deg, #3d2616 0px, #3d2616 40px, #2b1a0f 41px, #2b1a0f 80px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+}
+
+h1 { 
+    font-size: 2.3rem; 
+    color: #ffbc00; 
+    text-shadow: 2px 2px 5px #000; 
+    margin-bottom: 15px; 
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.tablero {
+    display: flex;
+    width: 95%;
+    max-width: 650px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid #5a3d24;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+}
+
+.equipo { 
+    flex: 1; 
+    text-align: center; 
+}
+
+.equipo h2 { 
+    font-size: 1.8rem; 
+    margin-bottom: 10px; 
+    border-bottom: 2px solid #5a3d24; 
+    padding-bottom: 8px; 
+    color: #fff;
+}
+
+.divisor-central { 
+    width: 3px; 
+    background: #5a3d24; 
+    margin: 0 15px; 
+    border-radius: 2px;
+}
+
+.puntuacion-area { 
+    min-height: 380px; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+}
+
+.etapa-titulo { 
+    font-size: 1rem; 
+    color: #a98d6c; 
+    margin: 15px 0 8px 0; 
+    text-transform: uppercase; 
+    letter-spacing: 1px; 
+    font-weight: bold;
+}
+
+.grilla-fosforos {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    min-height: 150px;
+}
+
+/* ========================================= */
+/* DISEÑO DE FÓSFOROS DE MADERA REALISTAS    */
+/* ========================================= */
+.cuadrado {
+    position: relative;
+    width: 55px;
+    height: 55px;
+    margin: 5px auto;
+}
+
+.fosforo {
+    position: absolute;
+    background: linear-gradient(to right, #d4a373, #f3d2a2, #d4a373);
+    box-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+    border-radius: 2px;
+}
+
+.fosforo::before {
+    content: '';
+    position: absolute;
+    background: radial-gradient(circle at 35% 35%, #ff4d4d, #8a0000);
+    border-radius: 50% 50% 40% 40%;
+    box-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+}
+
+/* 1: Arriba */
+.p-1 { top: 0; left: 4px; width: 47px; height: 6px; }
+.p-1::before { top: -2px; left: -5px; width: 12px; height: 10px; }
+
+/* 2: Derecha */
+.p-2 { top: 4px; right: 0; width: 6px; height: 47px; }
+.p-2::before { top: -5px; right: -2px; width: 10px; height: 12px; }
+
+/* 3: Abajo */
+.p-3 { bottom: 0; left: 4px; width: 47px; height: 6px; }
+.p-3::before { bottom: -2px; right: -5px; width: 12px; height: 10px; }
+
+/* 4: Izquierda */
+.p-4 { top: 4px; left: 0; width: 6px; height: 47px; }
+.p-4::before { bottom: -5px; left: -2px; width: 10px; height: 12px; }
+
+/* 5: Diagonal */
+.p-5 { 
+    top: 24px; 
+    left: -5px; 
+    width: 65px; 
+    height: 6px; 
+    transform: rotate(45deg); 
+    z-index: 5; 
+}
+.p-5::before { top: -2px; left: -5px; width: 12px; height: 10px; }
+
+/* BOTONES +/- */
+.controles { 
+    display: flex; 
+    justify-content: center; 
+    gap: 15px; 
+    margin-top: 20px; 
+}
+
+.btn-sumar, .btn-restar {
+    width: 50px; 
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid #e2c08d;
+    background: rgba(0,0,0,0.4);
+    color: #e2c08d;
+    font-size: 2rem;
+    cursor: pointer;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.btn-sumar:hover, .btn-restar:hover {
+    background: #e2c08d;
+    color: #1a0f08;
+    transform: scale(1.08);
+}
+
+/* ACCIONES */
+.acciones-inferiores { 
+    margin-top: 25px; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 12px; 
+    width: 90%;
+    max-width: 350px;
+}
+
+.btn-accion {
+    padding: 12px 25px;
+    border-radius: 25px;
+    border: 2px solid #e2c08d;
+    background: #2b1a0f;
+    color: #e2c08d;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.4);
+    transition: all 0.2s;
+}
+
+.btn-accion:hover {
+    background: #e2c08d;
+    color: #1a0f08;
+}
+
+.btn-secundario { 
+    border-color: #5a3d24; 
+    background: transparent;
+    color: #a98d6c; 
+}
+
+/* ========================================= */
+/* MODAL EXCLUSIVO DE CARTAS CSS REALES      */
+/* ========================================= */
+.modal { 
+    display: none; 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    background: rgba(0,0,0,0.93); 
+    z-index: 100; 
+    overflow-y: auto; 
+}
+
+.modal-contenido { 
+    background: #140b05; 
+    margin: 5% auto; 
+    padding: 20px; 
+    width: 92%; 
+    max-width: 600px; 
+    border: 2px solid #e2c08d; 
+    border-radius: 12px; 
+}
+
+.modal-header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    border-bottom: 2px solid #5a3d24; 
+    padding-bottom: 10px; 
+    margin-bottom: 20px; 
+}
+
+.modal-header h2 { color: #ffbc00; font-size: 1.5rem; }
+.cerrar { font-size: 35px; cursor: pointer; color: #e2c08d; }
+.cerrar:hover { color: #ff4d4d; }
+
+.galeria-cartas { display: flex; flex-direction: column; gap: 20px; }
+.galeria-cartas h3 { color: #fff; font-size: 1.1rem; border-left: 3px solid #ffbc00; padding-left: 8px; }
+
+.fila-cartas { 
+    display: flex; 
+    flex-wrap: wrap;
+    gap: 12px; 
+    background: rgba(255,255,255,0.03);
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(90, 61, 36, 0.3);
+}
+
+/* ESTILO DE CADA NAIPE PROGRAMADO EN CSS */
+.carta-truco {
+    position: relative;
+    width: 65px;
+    height: 100px;
+    background: #fcfbf7;
+    border-radius: 6px;
+    box-shadow: 3px 3px 6px rgba(0,0,0,0.6);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 6px;
+    font-family: Arial, sans-serif;
+    user-select: none;
+}
+
+.carta-truco .num {
+    font-size: 1.2rem;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.carta-truco .palo {
+    font-size: 1.8rem;
+    text-align: center;
+    align-self: center;
+    margin-bottom: 10px;
+}
+
+/* Indicador especial para el Macho y la Hembra */
+.carta-truco .tag {
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    width: 100%;
+    font-size: 0.65rem;
+    text-align: center;
+    font-weight: bold;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    padding: 1px 0;
+    text-transform: uppercase;
+}
+
+/* Bordes y colores según el palo de la baraja */
+.carta-truco.espada { border: 2px solid #2e56a8; color: #1c3d7d; }
+.carta-truco.basto { border: 2px solid #27a64a; color: #16632b; }
+.carta-truco.oro { border: 2px solid #f2b01e; color: #9c6f08; }
+.carta-truco.copa { border: 2px solid #d93829; color: #8c1c12; }

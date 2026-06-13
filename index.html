@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anotador de Truco Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="mesa-madera">
+        <header>
+            <h1>Anotador</h1>
+        </header>
+
+        <main class="tablero">
+            <div class="equipo">
+                <h2>Nos:</h2>
+                <div class="puntuacion-area">
+                    <div class="etapa-titulo">Las Malas</div>
+                    <div class="grilla-fosforos" id="nos-malas"></div>
+                    
+                    <div class="etapa-titulo">Las Buenas</div>
+                    <div class="grilla-fosforos" id="nos-buenas"></div>
+                </div>
+                <div class="controles">
+                    <button class="btn-restar" onclick="cambiarPuntos('nos', -1)">-</button>
+                    <button class="btn-sumar" onclick="cambiarPuntos('nos', 1)">+</button>
+                </div>
+            </div>
+
+            <div class="divisor-central"></div>
+
+            <div class="equipo">
+                <h2>Ellos:</h2>
+                <div class="puntuacion-area">
+                    <div class="etapa-titulo">Las Malas</div>
+                    <div class="grilla-fosforos" id="ellos-malas"></div>
+                    
+                    <div class="etapa-titulo">Las Buenas</div>
+                    <div class="grilla-fosforos" id="ellos-buenas"></div>
+                </div>
+                <div class="controles">
+                    <button class="btn-restar" onclick="cambiarPuntos('ellos', -1)">-</button>
+                    <button class="btn-sumar" onclick="cambiarPuntos('ellos', 1)">+</button>
+                </div>
+            </div>
+        </main>
+
+        <div class="acciones-inferiores">
+            <button class="btn-accion" onclick="resetearPartido()">Nuevo partido</button>
+            <button class="btn-accion btn-secundario" onclick="toggleModal()">Valores de las cartas</button>
+        </div>
+    </div>
+
+    <div id="modal-valores" class="modal">
+        <div class="modal-contenido">
+            <div class="modal-header">
+                <h2>Jerarquía Completa del Truco</h2>
+                <span class="cerrar" onclick="toggleModal()">&times;</span>
+            </div>
+            
+            <div class="galeria-cartas">
+                <h3>1. Las Piedras (Las más altas)</h3>
+                <div class="fila-cartas">
+                    <div class="carta-truco espada"><span class="num">1</span><span class="palo">⚔️</span><div class="tag">Macho</div></div>
+                    <div class="carta-truco basto"><span class="num">1</span><span class="palo">🌿</span><div class="tag">Hembra</div></div>
+                    <div class="carta-truco espada"><span class="num">7</span><span class="palo">⚔️</span></div>
+                    <div class="carta-truco oro"><span class="num">7</span><span class="palo">🪙</span></div>
+                </div>
+
+                <h3>2. Los Tres</h3>
+                <div class="fila-cartas">
+                    <div class="carta-truco espada"><span class="num">3</span><span class="palo">⚔️</span></div>
+                    <div class="carta-truco basto"><span class="num">3</span><span class="palo">🌿</span></div>
+                    <div class="carta-truco oro"><span class="num">3</span><span class="palo">🪙</span></div>
+                    <div class="carta-truco copa"><span class="num">3</span><span class="palo">🏆</span></div>
+                </div>
+
+                <h3>3. Los Dos</h3>
+                <div class="fila-cartas">
+                    <div class="carta-truco espada"><span class="num">2</span><span class="palo">⚔️</span></div>
+                    <div class="carta-truco basto"><span class="num">2</span><span class="palo">🌿</span></div>
+                    <div class="carta-truco oro"><span class="num">2</span><span class="palo">🪙</span></div>
+                    <div class="carta-truco copa"><span class="num">2</span><span class="palo">🏆</span></div>
+                </div>
+
+                <h3>4. Anchos Falsos</h3>
+                <div class="fila-cartas">
+                    <div class="carta-truco oro"><span class="num">1</span><span class="palo">🪙</span></div>
+                    <div class="carta-truco copa"><span class="num">1</span><span class="palo">🏆</span></div>
+                </div>
+
+                <h3>5. Los Doce (Reyes)</h3>
+                <div class="fila-cartas">
+                    <div class="carta-truco espada"><span class="num">12</span><span class="palo">⚔️</span></div>
+                    <div class="carta-truco basto"><span class="num">12</span><span class="palo">🌿</span></div>
+                    <div class="carta-truco oro"><span class="num">12</span><span class="palo">🪙</span></div>
+                    <div class="carta-truco copa"><span class="num">12</span><span class="palo">🏆</span></div>
+                </div>
+
+                <h3>6. Los Once (Caballos)</h3>
+                <div class="fila-cartas">
+                    <div class="carta-truco espada"><span class="num">11</span><span class="palo">⚔️</span></div>
+                    <div class="carta-truco basto"><span class="num">11</span><span class="palo">🌿</span></div>
+                    <div class="carta-truco oro"><span class="num">11</span><span class="palo">🪙</span></div>
+                    <div class="carta-truco copa"><span class="num">11</span><span class="palo">🏆</span></div>
+                </div>
+
+                <h3>7. Los Diez (Sotas)</h3>
+                <div class="fila-cartas">
+                    <div class="carta-truco espada"><span class="num">10</span><span class="palo">⚔️</span></div>
+                    <div class="carta-truco basto"><span class="num">10</span><span class="palo">🌿</span></div>
+                    <div class="carta-truco oro"><span class="num">10</span><span class="palo">🪙</span></div>
+                    <div class="carta-truco copa"><span class="num">10</span><span class="palo">🏆</span></div>
+                </div>
+
+                <h3>8. Sietes Falsos</h3>
+                <div class="fila-cartas">
+                    <div class="carta-truco basto"><span class="num">7</span><span class="palo">🌿</span></div>
+                    <div class="carta-truco copa"><span class="num">7</span><span class="palo">🏆</span></div>
+                </div>
+
+                <h3>9. Los Seis</h3>
+                <div class="fila-cartas">
+                    <div class="carta-truco espada"><span class="num">6</span><span class="palo">⚔️</span></div>
+                    <div class="carta-truco basto"><span class="num">6</span><span class="palo">🌿</span></div>
+                    <div class="carta-truco oro"><span class="num">6</span><span class="palo">🪙</span></div>
+                    <div class="carta-truco copa"><span class="num">6</span><span class="palo">🏆</span></div>
+                </div>
+
+                <h3>10. Los Cinco</h3>
+                <div class="fila-cartas">
+                    <div class="carta-truco espada"><span class="num">5</span><span class="palo">⚔️</span></div>
+                    <div class="carta-truco basto"><span class="num">5</span><span class="palo">🌿</span></div>
+                    <div class="carta-truco oro"><span class="num">5</span><span class="palo">🪙</span></div>
+                    <div class="carta-truco copa"><span class="num">5</span><span class="palo">🏆</span></div>
+                </div>
+
+                <h3>11. Los Cuatros (Las más bajas)</h3>
+                <div class="fila-cartas">
+                    <div class="carta-truco espada"><span class="num">4</span><span class="palo">⚔️</span></div>
+                    <div class="carta-truco basto"><span class="num">4</span><span class="palo">🌿</span></div>
+                    <div class="carta-truco oro"><span class="num">4</span><span class="palo">🪙</span></div>
+                    <div class="carta-truco copa"><span class="num">4</span><span class="palo">🏆</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
